@@ -1,0 +1,29 @@
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt
+
+#postgresql
+sudo apt install postgresql
+
+sudo apt install postgresql-client
+
+
+sudo systemctl status postgresql
+
+sudo -i -u postgres
+
+createuser postgres_user --createdb --pwprompt
+Enter password for new role: postgres
+Enter it again: postgres
+
+createdb langgraph_memory -O postgres_user
+
+psql -U postgres_user -d langgraph_memory -h localhost
+
+\q  -> exit form database
+
+Run: python main.py
+
+User Prompt:Plan a complete 7 days Japan trip including flights, hotels and sightseeing under $2500
+
+Run Frontend: streamlit run frontend.py

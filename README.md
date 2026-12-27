@@ -21,7 +21,7 @@ The system uses 4 AI agents that work together to plan a complete trip automatic
 - LangGraph
 - LangChain
 - Groq
-- Llama 3.3 70B
+- openai/gpt-oss-120b
 - PostgreSQL
 - Streamlit
 - Tavily API
@@ -31,21 +31,41 @@ The system uses 4 AI agents that work together to plan a complete trip automatic
 
 # Step 1: Create Python Environment
 
+uv installation for manage python dependency and activate virtual environment:
+
 Open the terminal inside the project folder and run:
 
-		python -m venv langgraph_env3
+```
+sudo apt update && sudo apt install -y curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
 
+# deactivate 2>/dev/null
+uv python install 3.13
+uv venv --python 3.13 .venv313
+source .venv313/bin/activate
+uv pip install -r requirements.txt
+```
+
+```
+uv venv --python 3.12
+```
 
 Now activate the environment:
 
+```
+source .venv/bin/activate
+```
+
+Install the dependency:
+
+```
+uv pip install -r requirements.txt
+```
+
 #### Windows
 
-		langgraph_env3\Scripts\activate
-
-
-#### YouTube Tuturial (Hindi) - https://youtu.be/ctHby5vhDqg
-
-#### YouTube Tuturial (English) -  https://youtu.be/_5XF5CCnbDk
+    	langgraph_env3\Scripts\activate
 
 ---
 
@@ -53,9 +73,7 @@ Now activate the environment:
 
 Run the following command:
 
-		pip install langgraph langchain langchain-openai langchain-groq langchain-community langchain-tavily psycopg[binary] psycopg_pool python-dotenv tavily-python requests streamlit
-
-		pip install -U "psycopg[binary,pool]"  langgraph-checkpoint-postgres
+    	uv pip install -r requirements.txt
 
 ---
 
@@ -65,6 +83,7 @@ Download and install PostgreSQL: https://www.postgresql.org/download/
 
 ⚠️ Important:
 While installing PostgreSQL, remember:
+
 - PostgreSQL Password
 - Port Number
 
@@ -77,7 +96,6 @@ You will need them later while creating the database connection string.
 Open PostgreSQL and run:
 
 CREATE DATABASE langgraph_memory_demo;
-
 
 ---
 
@@ -95,7 +113,6 @@ AVIATIONSTACK_API_KEY=your_aviationstack_api_key
 
 DATABASE_URL=postgresql://postgres:postgres@localhost:5433/langgraph_memory_demo
 
-
 ---
 
 # Step 6: Get API Keys
@@ -109,7 +126,7 @@ https://console.groq.com
 ## Get Tavily API Key
 
 https://tavily.com
-  
+
 ---
 
 ## Get AviationStack API Key
@@ -122,8 +139,7 @@ https://aviationstack.com
 
 #### Run Multi-Agent System in Terminal
 
-		python main.py
-
+    	python main.py
 
 This will test the multi-agent system through the terminal.
 
@@ -131,9 +147,7 @@ This will test the multi-agent system through the terminal.
 
 #### Run Streamlit Web App
 
-
-		streamlit run frontend.py
-
+    	streamlit run frontend.py
 
 This will launch the Multi-Agent AI web application.
 
@@ -142,7 +156,6 @@ This will launch the Multi-Agent AI web application.
 #### Example Prompt
 
 Plan a complete 7 days Japan trip including flights, hotels and sightseeing under 2 lakhs.
-
 
 ---
 
@@ -155,3 +168,5 @@ Plan a complete 7 days Japan trip including flights, hotels and sightseeing unde
 5. PostgreSQL stores conversation memory
 
 # Travel-Planner
+
+#### YouTube Tutorial - https://youtu.be/_5XF5CCnbDk
