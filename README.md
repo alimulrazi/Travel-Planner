@@ -138,3 +138,7 @@ streamlit run frontend.py
 ### Example prompt
 
 > Plan a complete 7-day Japan trip including flights, hotels and sightseeing under $2500.
+
+## Video Tutorial
+
+[Watch the tutorial on YouTube](https://youtu.be/_5XF5CCnbDk)
