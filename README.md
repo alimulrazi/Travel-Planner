@@ -65,7 +65,7 @@ uv pip install -r requirements.txt
 
 #### Windows
 
-    	langgraph_env3\Scripts\activate
+    	venv313\Scripts\activate
 
 ---
 
@@ -166,7 +166,3 @@ Plan a complete 7 days Japan trip including flights, hotels and sightseeing unde
 3. Itinerary Agent creates travel plan
 4. Final Agent combines everything together
 5. PostgreSQL stores conversation memory
-
-# Travel-Planner
-
-#### YouTube Tutorial - https://youtu.be/_5XF5CCnbDk

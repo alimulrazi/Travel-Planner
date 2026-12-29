@@ -27,3 +27,15 @@ Run: python main.py
 User Prompt:Plan a complete 7 days Japan trip including flights, hotels and sightseeing under $2500
 
 Run Frontend: streamlit run frontend.py
+
+MCP Server:
+https://github.com/pradumnasaraf/aviationstack-mcp
+
+$ git clone https://github.com/Pradumnasaraf/aviationstack-mcp.git
+
+$ uv pip install --python aviationstack-mcp/.venv/bin/python langchain-mcp-adapters
+
+cd aviationstack-mcp
+$: uv sync
+
+RUN MCP Server: uv run -m aviationstack_mcp mcp run
