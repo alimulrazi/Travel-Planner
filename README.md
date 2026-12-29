@@ -1,168 +1,138 @@
 # AI Travel Planning System using LangGraph
 
-This project is a Real-World Multi-Agent AI System built using LangGraph.
-
-The system uses 4 AI agents that work together to plan a complete trip automatically.
+A multi-agent AI application that plans a complete trip. Four agents, built with LangGraph, search for flights and hotels, build an itinerary and combine the results into one response.
 
 ## Features
 
-- ✈️ Flight Search Agent
-- 🏨 Hotel Search Agent
-- 🗓️ Itinerary Planning Agent
-- 🤖 Final Response Agent
-- 🧠 Memory using PostgreSQL
-- 🌐 Real-time API Integration
-- 💻 Streamlit Web Interface
+- ✈️ **Flight Search Agent**
+- 🏨 **Hotel Search Agent**
+- 🗓️ **Itinerary Planning Agent**
+- 🤖 **Final Response Agent**
+- 🧠 **Conversation memory** stored in PostgreSQL
+- 🌐 **Real-time data** from Tavily and AviationStack
+- 💻 **Streamlit web interface**
 
----
+## Tech Stack
 
-# Tech Stack
+| Area | Technology |
+|---|---|
+| Agent orchestration | LangGraph, LangChain |
+| LLM | `openai/gpt-oss-120b` on Groq |
+| Memory | PostgreSQL |
+| Web interface | Streamlit |
+| External services | Tavily API, AviationStack API |
+| Flight tools | [AviationStack MCP server](https://github.com/Pradumnasaraf/aviationstack-mcp) |
 
-- LangGraph
-- LangChain
-- Groq
-- openai/gpt-oss-120b
-- PostgreSQL
-- Streamlit
-- Tavily API
-- AviationStack API
+## How It Works
 
----
+1. The Flight Agent searches for flights.
+2. The Hotel Agent searches for hotels.
+3. The Itinerary Agent creates the travel plan.
+4. The Final Agent combines everything into one response.
+5. PostgreSQL stores the conversation memory.
 
-# Step 1: Create Python Environment
+## Prerequisites
 
-uv installation for manage python dependency and activate virtual environment:
+- Ubuntu or another Debian-based Linux
+- `git` and `curl`
+- API keys for [Groq](https://console.groq.com), [Tavily](https://tavily.com) and [AviationStack](https://aviationstack.com)
 
-Open the terminal inside the project folder and run:
+## Installation
 
-```
-sudo apt update && sudo apt install -y curl
+Run these commands from the project folder unless stated otherwise.
+
+### 1. Install uv
+
+```bash
+sudo apt update && sudo apt install -y curl git
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source $HOME/.local/bin/env
-
-# deactivate 2>/dev/null
-uv python install 3.13
-uv venv --python 3.13 .venv313
-source .venv313/bin/activate
-uv pip install -r requirements.txt
 ```
 
-```
+### 2. Create the Python environment
+
+```bash
 uv venv --python 3.12
-```
-
-Now activate the environment:
-
-```
 source .venv/bin/activate
-```
-
-Install the dependency:
-
-```
 uv pip install -r requirements.txt
+uv pip install langchain-mcp-adapters
 ```
 
-#### Windows
+### 3. Set up PostgreSQL
 
-    	venv313\Scripts\activate
+Install PostgreSQL and check that it is running:
 
----
+```bash
+sudo apt install -y postgresql postgresql-client
+sudo systemctl status postgresql
+```
 
-# Step 2: Install Dependencies
+Create a database user and database:
 
-Run the following command:
+```bash
+sudo -u postgres createuser postgres_user --createdb --pwprompt
+sudo -u postgres createdb langgraph_memory -O postgres_user
+```
 
-    	uv pip install -r requirements.txt
+When prompted for a password, this guide uses `postgres`. Use it for local development only.
 
----
+Test the connection, then type `\q` to exit:
 
-# Step 3: Install PostgreSQL
+```bash
+psql -U postgres_user -d langgraph_memory -h localhost
+```
 
-Download and install PostgreSQL: https://www.postgresql.org/download/
+### 4. Set up the AviationStack MCP server
 
-⚠️ Important:
-While installing PostgreSQL, remember:
+```bash
+git clone https://github.com/Pradumnasaraf/aviationstack-mcp.git
+cd aviationstack-mcp
+uv sync
+cd ..
+```
 
-- PostgreSQL Password
-- Port Number
+### 5. Configure environment variables
 
-You will need them later while creating the database connection string.
+Create a `.env` file in the project folder:
 
----
-
-# Step 4: Create Database
-
-Open PostgreSQL and run:
-
-CREATE DATABASE langgraph_memory_demo;
-
----
-
-# Step 5: Setup `.env` File
-
-Create a `.env` file inside the project folder.
-
-Add the following keys:
-
+```env
 GROQ_API_KEY=your_groq_api_key
-
 TAVILY_API_KEY=your_tavily_api_key
-
 AVIATIONSTACK_API_KEY=your_aviationstack_api_key
+AVIATION_STACK_API_KEY=your_aviationstack_api_key
+DATABASE_URL=postgresql://postgres_user:postgres@localhost:5432/langgraph_memory
+```
 
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/langgraph_memory_demo
+The MCP server reads `AVIATION_STACK_API_KEY`. Set both AviationStack variables to the same key.
 
----
+Do not commit `.env` to version control.
 
-# Step 6: Get API Keys
+## Usage
 
-## Get Groq API Key
+### Start the MCP server
 
-https://console.groq.com
+In a separate terminal:
 
----
+```bash
+cd aviationstack-mcp
+export AVIATION_STACK_API_KEY=your_aviationstack_api_key
+uv run -m aviationstack_mcp mcp run
+```
 
-## Get Tavily API Key
+### Run in the terminal
 
-https://tavily.com
+```bash
+source .venv/bin/activate
+python main.py
+```
 
----
+### Run the web app
 
-## Get AviationStack API Key
+```bash
+source .venv/bin/activate
+streamlit run frontend.py
+```
 
-https://aviationstack.com
+### Example prompt
 
----
-
-# Step 7: Run the Application
-
-#### Run Multi-Agent System in Terminal
-
-    	python main.py
-
-This will test the multi-agent system through the terminal.
-
----
-
-#### Run Streamlit Web App
-
-    	streamlit run frontend.py
-
-This will launch the Multi-Agent AI web application.
-
----
-
-#### Example Prompt
-
-Plan a complete 7 days Japan trip including flights, hotels and sightseeing under 2 lakhs.
-
----
-
-# Project Workflow
-
-1. Flight Agent searches flights
-2. Hotel Agent searches hotels
-3. Itinerary Agent creates travel plan
-4. Final Agent combines everything together
-5. PostgreSQL stores conversation memory
+> Plan a complete 7-day Japan trip including flights, hotels and sightseeing under $2500.
